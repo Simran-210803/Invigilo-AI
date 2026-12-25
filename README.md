@@ -1,166 +1,446 @@
-# Invigilo AI — MERN examination platform
+# 🛡️ Invigilo AI
 
-A full-stack **portfolio prototype** for timed multiple-choice practice examinations and voluntary AI-assisted monitoring. Rebuilt from the original Python/WebSocket proctoring application into a JavaScript MERN architecture. Uses the MERN stack, Socket.IO, TensorFlow.js, MediaPipe's TFJS face detector, and COCO-SSD. No Python or separate AI service is needed.
+### AI-Assisted Examination & Monitoring Platform
 
-## What works by design
-- Student registration and sign-in; privately seeded administrator account; bcrypt password hashes, JWT-based API access and server-side role checks.
-- Administrator: create/edit/delete drafts, publish exams, archive published exams, duplicate existing exams to create revised versions, list registered students, review attempts and export CSV results.
-- Student: list published assessments, start or resume one attempt per exam, save answers individually, navigate questions, submit and view results.
-- Server-owned deadline, snapshots of questions at attempt start, grading on the backend, automatic timeout submission even if the student closes the browser (on next request or periodic sweep).
-- Browser-side camera detection using TensorFlow.js face detection and COCO-SSD possible-phone observations. Optional consent, tab and fullscreen events while monitoring is live; face signals require three consecutive observations and phone signals two.
-- MongoDB persistence for users, exams, attempts (including grading and answers) and observation labels; reviewer acknowledgements and timestamps.
-- Authenticated Socket.IO notifications update the admin view (polling fallback). No live camera images or biometric identifiers are sent to the backend.
-- A seed command creates a real administrator and a published five-question practice exam.
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socket.io)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-This prototype is for voluntary demonstrations, **not real exam enforcement**. AI outputs can be inaccurate, are client-reported and spoofable, and are never used to calculate grades or determine cheating. No gaze tracking, facial recognition, microphone recording, device lockdown or evidence-image storage. Model files are downloaded by the browser when monitoring is enabled and require internet access; no API key is needed. Monitoring is optional, and a blocked camera/model does not stop the exam. Student account and result data, including observation labels, persist in your MongoDB database until you delete them; use synthetic data only. A production institution would require further privacy/retention controls, security auditing, accessibility validation, model evaluation and institutional review.
+---
 
-## Architecture
+## 🌐 Live Application
 
+| Service      | Link                                                              |
+| ------------ | ----------------------------------------------------------------- |
+| Live Website | [Launch Invigilo AI](https://invigilo-ai-alpha.vercel.app)        |
+| Backend API  | [Render Backend](https://invigilo-ai.onrender.com)                |
+| Source Code  | [GitHub Repository](https://github.com/Simran-210803/Invigilo-AI) |
+
+> The backend is hosted on Render's free tier and may
+> experience a cold-start delay after inactivity.
+
+---
+
+## 📖 Overview
+
+Invigilo AI is a full-stack, AI-assisted online examination
+and monitoring platform developed using the MERN stack.
+
+The platform combines examination management, timed
+assessments, automated grading, browser-based computer
+vision and real-time observation review within a unified
+student and administrator workspace.
+
+Unlike traditional video-recording approaches, Invigilo AI
+processes camera frames locally within the browser and
+stores timestamped observation labels instead of uploading
+camera images to the server.
+
+The application is designed as a portfolio prototype
+demonstrating the integration of full-stack engineering,
+computer vision, authentication, database management
+and real-time communication.
+
+---
+
+## ✨ Key Features
+
+### 🎓 Student Portal
+
+- Student registration and secure login
+- Personalized student dashboard
+- Published examination discovery
+- Timed multiple-choice assessments
+- Automatic answer saving
+- Question navigation and progress tracking
+- Server-controlled examination deadlines
+- Automatic examination submission on timeout
+- Examination results and score history
+- Optional AI-assisted monitoring
+
+### 👨‍💼 Administrator Portal
+
+- Role-based administrator authentication
+- Examination management dashboard
+- Create, edit and delete examination drafts
+- Publish and archive examinations
+- Question and answer-key management
+- Duplicate existing examinations
+- Registered student management
+- Active examination attempt monitoring
+- Observation review dashboard
+- Assessment performance summaries
+- CSV result export
+
+### 🤖 AI-Assisted Monitoring
+
+- Face presence detection
+- Multiple-face detection
+- Possible mobile phone detection
+- Browser tab-switch observation
+- Fullscreen-exit observation
+- Timestamped monitoring timeline
+- Real-time administrator updates
+- Optional camera monitoring with user consent
+
+AI-generated observations require human interpretation
+and are not treated as definitive evidence of misconduct.
+
+### 🔐 Security and Privacy
+
+- JWT-based authentication
+- Bcrypt password hashing
+- Role-based access control
+- Protected REST API endpoints
+- Server-side examination grading
+- Server-controlled assessment deadlines
+- Environment variable configuration
+- Configurable CORS restrictions
+- Browser-side image processing without uploading
+  webcam frames
+
+### 🎨 Midnight User Interface
+
+- Dark futuristic dashboard
+- Electric-blue visual accents
+- Responsive student and administrator portals
+- Animated authentication interface
+- Password visibility controls
+- Interactive assessment progress indicators
+- Camera monitoring interface
+- Mobile-responsive navigation
+
+---
+
+## 🛠️ Technology Stack
+
+| Category                | Technologies                            |
+| ----------------------- | --------------------------------------- |
+| Frontend                | React.js, Vite, CSS, Lucide React       |
+| Backend                 | Node.js, Express.js                     |
+| Database                | MongoDB Atlas, Mongoose                 |
+| Authentication          | JWT, bcrypt                             |
+| Computer Vision         | TensorFlow.js, MediaPipe Face Detection |
+| Object Detection        | COCO-SSD                                |
+| Real-Time Communication | Socket.IO                               |
+| Frontend Deployment     | Vercel                                  |
+| Backend Deployment      | Render                                  |
+| Version Control         | Git, GitHub                             |
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Student Portal] --> C[React Frontend]
+    B[Administrator Portal] --> C
+
+    C --> D[REST APIs]
+    C --> E[Socket.IO]
+
+    D --> F[Node.js and Express.js]
+    E --> F
+
+    F --> G[(MongoDB Atlas)]
+
+    C --> H[Browser Camera]
+    H --> I[TensorFlow.js]
+    I --> J[Face and Object Detection]
+    J --> K[Observation Labels]
+    K --> F
+
+    F --> L[Human Review Dashboard]
 ```
-React / Vite (frontend)
-  | HTTPS REST (JWT) + Socket.IO admin notifications
-  v
-Node.js / Express (backend) ---- MongoDB Atlas
-  |
-  +-- Auth, exam CRUD, save answers, timeouts, grade, review
 
-Browser camera -> TFJS face detection / COCO-SSD
-               -> label + attempt ID only -> backend
-```
+Camera frames are processed within the browser.
+Only monitoring observation labels are transmitted
+to the backend.
 
-## 1. Setup (Windows PowerShell)
+---
 
-Install Node.js 22 LTS (or compatible Node >=20.19), npm, and obtain a MongoDB Atlas connection string. Python is not needed. Open the extracted **Invigilo-AI-MERN** folder in VS Code.
+## ⚙️ Application Workflow
 
-Use the same Atlas cluster as your other projects but select a separate database by using the database name **invigilo_ai** after the hostname and before `?` in the connection string:
+1. The student registers or signs in.
+2. The administrator creates and publishes an examination.
+3. The student selects an available examination.
+4. The server initializes a timed examination attempt.
+5. The student answers questions, which are saved
+   to the database.
+6. Optional AI monitoring detects and records
+   contextual observations.
+7. The administrator receives monitoring updates.
+8. The student submits the examination, or the server
+   finalizes it after the deadline.
+9. The backend calculates the examination score.
+10. Results and observations become available for review.
+
+---
+
+## 🗄️ Database Design
+
+Invigilo AI uses MongoDB to manage application records.
+
+| Collection     | Purpose                                 |
+| -------------- | --------------------------------------- |
+| `users`        | Student and administrator accounts      |
+| `exams`        | Exam details, questions and answer keys |
+| `attempts`     | Student answers, deadlines and results  |
+| `observations` | Monitoring signals and reviewer status  |
+
+Questions are embedded within examination documents,
+while grading results are stored in examination attempts.
+
+---
+
+## 📂 Project Structure
 
 ```text
-mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/invigilo_ai?retryWrites=true&w=majority
+Invigilo-AI/
+│
+├── backend/
+│   ├── src/
+│   │   ├── auth.js
+│   │   ├── config.js
+│   │   ├── domain.js
+│   │   ├── models.js
+│   │   ├── seed.js
+│   │   └── server.js
+│   ├── tests/
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── Admin.jsx
+│   │   ├── App.jsx
+│   │   ├── Monitor.jsx
+│   │   ├── Student.jsx
+│   │   ├── api.js
+│   │   ├── main.jsx
+│   │   └── style.css
+│   ├── .env.example
+│   ├── vercel.json
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
-This is an example only. Replace the whole URI with your own, preserving existing query parameters; URL-encode special characters in database credentials. Ensure your current IP is permitted in Atlas Network Access; use a separate database user with read/write privileges limited to this database where feasible. Do not paste the URI into chat or commit it.
+---
 
-### Terminal 1 — backend
+## 🚀 Local Installation
 
-```powershell
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas or local MongoDB
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Simran-210803/Invigilo-AI.git
+
+cd Invigilo-AI
+```
+
+### 2. Configure the Backend
+
+```bash
 cd backend
+
 npm install
-Copy-Item .env.example .env
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-In **backend/.env** paste your actual Atlas URI, generated JWT secret and choose a **private administrator email and password**. Example placeholders (replace all):
+Create a `.env` file inside the backend directory.
 
-```dotenv
+```env
 PORT=5000
-MONGO_URI=<your Atlas connection string with invigilo_ai database>
-JWT_SECRET=<generated 64-character hex secret>
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_jwt_secret
 CLIENT_ORIGIN=http://localhost:5173
-ADMIN_EMAIL=<your chosen admin email>
-ADMIN_PASSWORD=<your chosen password, at least 10 characters>
+
 ADMIN_NAME=Invigilo Admin
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_private_admin_password
 ```
 
-Then run:
-```powershell
+### 3. Initialize Administrator Account
+
+```bash
 npm run seed
+```
+
+This initializes an administrator account and
+a sample practice examination.
+
+### 4. Start the Backend
+
+```bash
 npm run dev
 ```
-The seed command creates the initial administrator and a sample exam; rerunning does not reset an existing admin password. Never register a student with the same email as the admin. After successful seeding you can remove ADMIN_PASSWORD from the .env file.
 
-Expected console: `Invigilo AI API running on port 5000`. Verify http://localhost:5000/api/health reports ok.
+Backend:
 
-### Terminal 2 — frontend
+```text
+http://localhost:5000
+```
 
-Open a new terminal from the project root:
+### 5. Configure the Frontend
 
-```powershell
+Open a separate terminal from the project root.
+
+```bash
 cd frontend
+
 npm install
-Copy-Item .env.example .env
+```
+
+Create a frontend `.env` file:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Start the application:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:5173. Sign in with the administrator account configured above. To experience student mode, sign out and register a separate student email. Open another tab or browser profile to test reviewer updates; because sessionStorage can be copied when opening a new tab, use a separate profile/private window or sign out in that tab before registering.
+Frontend:
 
-If Vite selects port 5174 or another port, update backend CLIENT_ORIGIN to that exact origin and restart it (or use port 5173). Camera permission needs localhost or HTTPS. The first model loading may take time. If it fails, use the exam without monitoring.
+```text
+http://localhost:5173
+```
 
-### Quick smoke test
-1. Sign in as admin, create a draft with 2+ questions, save, edit, publish.
-2. Sign in separately as a student, start that exam, answer questions, refresh to check persistence.
-3. Optionally enable camera monitoring and wait for model loading. In the admin browser confirm observations update, then mark one reviewed.
-4. Submit the assessment and verify grading/CSV. Try a one-minute exam to test automatic timeout.
-5. Confirm a student cannot access the admin routes. Confirm the browser network does not transmit image data.
+---
 
-## 2. Tests
+## 🌍 Deployment
 
-```powershell
+| Component       | Hosting Platform |
+| --------------- | ---------------- |
+| React Frontend  | Vercel           |
+| Express Backend | Render           |
+| Database        | MongoDB Atlas    |
+
+### Backend Configuration
+
+```text
+Root Directory: backend
+Build Command: npm ci
+Start Command: npm start
+Health Check: /api/health
+```
+
+### Frontend Configuration
+
+```text
+Root Directory: frontend
+Framework: Vite
+Build Command: npm run build
+Output Directory: dist
+```
+
+---
+
+## 🧪 Testing
+
+Run backend unit tests:
+
+```bash
 cd backend
+
 npm test
 ```
 
-Pure Node tests check exam validation, answer-key redaction, grading, answer indexes, observation whitelist and timeout logic. They do not require MongoDB. For frontend: `cd frontend`, `npm install`, `npm run build`. Both dependency installations and the production frontend build succeeded in the development environment. Integration smoke tests require a real MongoDB database and browser.
+Build the frontend:
 
-## 3. GitHub
+```bash
+cd frontend
 
-Create an empty GitHub repository named **Invigilo-AI**. From the extracted project root:
-```powershell
-git init
-git add .
-git status
-git commit -m "Build Invigilo AI MERN examination platform"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/Invigilo-AI.git
-git push -u origin main
+npm run build
 ```
-Before committing, confirm your .env secrets, model caches and node_modules are not listed. If you already have a repository with this name, use its existing remote and commit this code as a new revision rather than force-pushing.
 
-Suggested topics: mern-stack, reactjs, nodejs, expressjs, mongodb, socketio, tensorflowjs, exam-platform, ai-proctoring, computer-vision.
+Testing covers examination validation, grade calculation,
+answer validation, deadline logic and permitted
+monitoring observation types.
 
-## 4. Render backend
+---
 
-Create a Web Service from the GitHub repo:
-- Runtime: Node
-- Root directory: backend
-- Build command: npm ci
-- Start command: npm start
-- Health check path: /api/health
+## 💡 Unique Selling Points
 
-Environment variables: MONGO_URI (the same demo database used locally), JWT_SECRET (a private random string), CLIENT_ORIGIN (initially http://localhost:5173, later your exact Vercel production origin). Set NODE_VERSION to a supported Node 22 release if needed. Render supplies PORT; do not hardcode the deployed port. Configure Atlas network access for the actual Render outbound IP ranges, not a permanent unrestricted rule. If you seeded the admin using the same Atlas database locally, it already exists online: no need to expose ADMIN_PASSWORD on Render or run a seed on every deploy. Free services have cold starts and resource limits; use as a portfolio demo only.
+- Complete examination and monitoring workflow
+  within a MERN-based platform.
+- Browser-based AI inference without a separate
+  Python backend.
+- Privacy-conscious camera processing.
+- Independent student and administrator interfaces.
+- Real-time observation updates using Socket.IO.
+- Server-controlled examination timing and grading.
+- Human review rather than automated misconduct
+  conclusions.
+- Deployment-ready full-stack architecture.
 
-## 5. Vercel frontend
+---
 
-Import the same repository:
-- Framework preset: Vite
-- Root directory: frontend
-- Install command: npm ci
-- Build command: npm run build
-- Output directory: dist
-- VITE_API_URL: your actual Render HTTPS base URL, without /api
+## ⚠️ Current Limitations
 
-After deployment, copy the Vercel production origin (for example, https://your-project.vercel.app) and use it as Render's CLIENT_ORIGIN. You can comma-separate localhost and the live origin if you need both. Redeploy the backend. The Vercel URL is the user-facing link; Render is only the API. Use the exact deployed URLs, not the example addresses. Never put MONGO_URI, JWT_SECRET, or ADMIN_PASSWORD in Vercel/VITE_ variables. See hosting docs https://render.com/docs/deploy-node-express-app and https://vercel.com/docs/frameworks/frontend/vite for current platform details.
+- AI observations may be affected by poor lighting,
+  camera quality and environmental conditions.
+- Pre-trained models may produce false detections.
+- Monitoring requires browser camera permission.
+- The application requires internet access to load
+  AI model files initially.
+- Client-side observations can be manipulated.
+- AI detection accuracy has not been independently
+  benchmarked.
+- This is a portfolio prototype, not a validated
+  high-stakes examination enforcement system.
 
-## API reference
+---
 
-| Method & route | Access |
-| --- | --- |
-| GET /api/health | Public |
-| POST /api/auth/register, /api/auth/login | Public |
-| GET /api/auth/me | Authenticated |
-| GET /api/exams, /api/attempts | Student |
-| POST /api/exams/:id/start | Student |
-| GET /api/attempts/:id | Owner only |
-| PUT /api/attempts/:id/answer | Owner only |
-| POST /api/attempts/:id/submit | Owner only |
-| GET/POST /api/attempts/:id/observations | Owner only |
-| GET/POST /api/admin/exams | Admin |
-| PUT/DELETE /api/admin/exams/:id | Admin |
-| POST /api/admin/exams/:id/publish, /archive | Admin |
-| GET /api/admin/students, /api/admin/attempts | Admin |
-| GET /api/admin/attempts/:id/observations | Admin |
-| PATCH /api/admin/observations/:id/review | Admin |
+## 🔮 Future Enhancements
 
-Admin data lists at most 300 recent attempts and 500 students. CSV contains the current filtered list. Admin is a role, not a shared reviewer token. Student passwords and correct-answer keys are not exposed by student endpoints. Express handles typical request/body limits and authentication; this is not a production-grade security assessment.
+- Custom-trained examination object detection models
+- Advanced examination analytics
+- Question-bank management
+- Randomized examination questions
+- Descriptive and subjective examination support
+- Institutional account management
+- Examination scheduling
+- Downloadable PDF reports
+- Email notifications
+- React Native mobile application
+- Multi-institution support
 
-## Validation status
-Four pure backend unit tests passed. All backend JavaScript and frontend JSX parsed successfully. Dependency lockfiles were generated, both npm ci commands succeeded, and the Vite production build completed (large lazy AI chunk warning only). Mongoose schema/model smoke checks passed. Complete application testing against Atlas and browser camera inference remains unverified; the local headless browser binary was unavailable. No live deployment was performed.
+---
+
+## 👩‍💻 Developer
+
+### Simranpreet Kaur Boparai
+
+Full Stack and Mobile Application Developer
+
+- B.Tech Information Technology
+- MERN Full Stack Development
+- React Native and Expo
+- AI-integrated Application Development
+
+GitHub:
+https://github.com/Simran-210803
+
+---
+
+If you find this project interesting, consider giving
+the repository a ⭐.
+
+**Invigilo AI — Intelligent Assessments. Human Oversight.**
